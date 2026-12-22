@@ -34,6 +34,16 @@ bot = Game(command_prefix="!", intents=discord.Intents.default())
 async def reply(i, title, body):
     await i.response.send_message(embed=discord.Embed(title=title,description=body,color=0x5865F2), allowed_mentions=discord.AllowedMentions.none())
 
+@bot.tree.command(description="View all game commands")
+@discord.app_commands.guild_only()
+async def help(i: discord.Interaction):
+    icons = {"play":"🎮","profile":"👤","explore":"🗺️","quest":"📜","battle":"⚔️","shop":"🛒","inventory":"🎒","competitor":"🤖","leaderboard":"🏆","help":"📖"}
+    embed = discord.Embed(title=NAME + " | HELP", description="Enter the world, level up and compete against the autonomous player.", color=0x5865F2)
+    for command in bot.tree.get_commands():
+        embed.add_field(name=f"{icons.get(command.name, '🎯')} /{command.name}", value=command.description, inline=False)
+    embed.set_footer(text="Explore • Battle • Level up")
+    await i.response.send_message(embed=embed, ephemeral=True)
+
 @bot.tree.command(description="Enter the Discord game")
 @discord.app_commands.guild_only()
 async def play(i: discord.Interaction):
